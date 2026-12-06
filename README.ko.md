@@ -117,32 +117,6 @@ H.264를 켜면 프리셋과 관계없이 최대 60fps로 보내고, 프리셋�
 - 1.3 버전에서 프로토콜이 바뀌어 1.2 이하 버전과는 접속되지 않습니다.
 - 설치 프로그램은 자체 서명 인증서로 서명되어 있어 Windows SmartScreen 경고가 나올 수 있습니다.
 
-## 소스에서 빌드
-
-.NET 8 SDK가 필요합니다.
-
-### Build
-
-```powershell
-dotnet build RemoteControl.csproj
-```
-
-### Test
-
-```powershell
-dotnet test Tests/RemoteControl.Tests.csproj
-```
-
-루프백 접속 테스트는 화면을 캡처하므로 데스크톱 세션에서 실행해야 합니다.
-
-### Release
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\Build-Installer.ps1
-```
-
-스크립트는 앱을 self-contained로(PDB 제외) `artifacts\publish`에 게시하고, `RemoteControl.exe`를 `CN=Manggdy` 인증서로 서명한 뒤, [Inno Setup 6](https://jrsoftware.org/isinfo.php)으로 `artifacts\installer\RemoteControl-Setup-<version>.exe`와 포터블 zip을 만듭니다. 버전은 `RemoteControl.csproj`의 `<Version>`을 따릅니다. 인증서 없이 빌드하려면 `-NoSign`을 붙이세요.
-
 ## 프로젝트 구조
 
 | Path | Contents |

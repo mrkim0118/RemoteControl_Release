@@ -117,32 +117,6 @@ With H.264 on, the frame rate is up to 60 fps regardless of the preset, and the 
 - Version 1.3 changed the protocol and cannot connect to 1.2 or earlier.
 - The installer is signed with a self-signed certificate, so Windows SmartScreen may still show a warning.
 
-## Build from Source
-
-Requires the .NET 8 SDK.
-
-### Build
-
-```powershell
-dotnet build RemoteControl.csproj
-```
-
-### Test
-
-```powershell
-dotnet test Tests/RemoteControl.Tests.csproj
-```
-
-The loopback handshake test captures the screen, so run it in a desktop session.
-
-### Release
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\Build-Installer.ps1
-```
-
-The script publishes the app (self-contained, without PDB files) to `artifacts\publish`, signs `RemoteControl.exe` with the `CN=Manggdy` certificate, and builds `artifacts\installer\RemoteControl-Setup-<version>.exe` with [Inno Setup 6](https://jrsoftware.org/isinfo.php) and the portable zip next to it. The version comes from `<Version>` in `RemoteControl.csproj`. Pass `-NoSign` to build without a certificate.
-
 ## Project Layout
 
 | Path | Contents |
